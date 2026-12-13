@@ -2299,6 +2299,10 @@ KX7ftbAHHvTY7DcPUVYj0rdyRxVoTsV/7SYuP5VMNQLNjt2FTDSlXkAU9bKJfvbQa3XMZOzQ2OQyc1KG
 51sr21MHYhyaF3E5Iq2qxBe2KC0QOMimTfoV/wADSEMSODVjzI843DNKHTPWnYRW2MOecfSmpHI7fdNXPtEajg57GhLpc9KtXQXI
 47aQ/wANPNoPbNSvqYAxgce9Qm+8wcjArRbGbP/Z`.replace(/\s/g, '');
 const out = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const image = Buffer.from(b64, 'base64');
+if (image.length === 0 || image.length > 1024 * 1024) {
+  throw new Error(`entry image must be 1..1048576 bytes, got ${image.length}`);
+}
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.png'), Buffer.from(b64, 'base64'));
-console.log('wrote entry image (1024x1024 JPEG)');
+writeFileSync(join(out, 'entry.png'), image);
+console.log(`wrote entry image (1024x1024 JPEG, ${image.length} bytes)`);
